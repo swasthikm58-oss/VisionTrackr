@@ -72,7 +72,21 @@ npm run seed
 ```
 
 This creates:
-- 3 test users (admin, teacher, student)
+- 4 test users (admin, teacher, student, maintenance)
+- 4 sample rooms with different types
+- 8 sample resources across rooms
+- 5 sample bookings
+
+### Test Accounts
+
+Use these credentials to login:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@classroom.edu | password123 |
+| Teacher | teacher@classroom.edu | password123 |
+| Student | student@classroom.edu | password123 |
+| Maintenance | maintenance@classroom.edu | password123 |
 - 4 rooms (Science Lab, Computer Lab, Conference Room, Study Room)
 - 8 resources (projectors, laptops, tablets, whiteboards, lab equipment)
 - Sample bookings and usage logs

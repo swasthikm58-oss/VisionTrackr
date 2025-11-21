@@ -7,6 +7,8 @@ import { AuthProvider, useAuth } from "@/lib/auth";
 import NotFound from "@/pages/not-found";
 import Login from "@/pages/login";
 import Dashboard from "@/pages/dashboard";
+import AdminDashboard from "@/pages/admin";
+import QRPage from "@/pages/qr";
 import { Loader2 } from "lucide-react";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -45,7 +47,27 @@ function PublicRoute({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
+function RoleProtectedRoute({ children, role }: { children: React.ReactNode; role: string }) {
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (!user || user.role !== role) {
+    return <Redirect to="/" />;
+  }
+
+  return <>{children}</>;
+}
+
 function Router() {
+  const { user } = useAuth();
+
   return (
     <Switch>
       <Route path="/login">
@@ -55,7 +77,17 @@ function Router() {
       </Route>
       <Route path="/">
         <ProtectedRoute>
-          <Dashboard />
+          {user?.role === "admin" ? <AdminDashboard /> : <Dashboard />}
+        </ProtectedRoute>
+      </Route>
+      <Route path="/admin">
+        <RoleProtectedRoute role="admin">
+          <AdminDashboard />
+        </RoleProtectedRoute>
+      </Route>
+      <Route path="/qr/:id">
+        <ProtectedRoute>
+          <QRPage />
         </ProtectedRoute>
       </Route>
       <Route component={NotFound} />

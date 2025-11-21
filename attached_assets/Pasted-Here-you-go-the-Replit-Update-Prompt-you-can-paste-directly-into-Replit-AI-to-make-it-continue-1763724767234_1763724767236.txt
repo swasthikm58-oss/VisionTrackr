@@ -1,0 +1,213 @@
+Here you go — the **Replit Update Prompt** you can paste directly into Replit AI to make it continue the development exactly as required.
+
+---
+
+# ✅ **REPLIT UPDATE PROMPT (Copy & Paste)**
+
+**SYSTEM MESSAGE FOR REPLIT AI — CONTINUE DEVELOPMENT**
+
+You must update the project to fully satisfy all missing requirements in the Classroom Resource Usage Tracker — Vision Edition, based on the current codebase.
+The following tasks are required and should be implemented in this exact order:
+
+---
+
+## **1. Add Missing Backend API Endpoints**
+
+### **1.1 Dashboard & Analytics APIs**
+
+Create the following endpoints with mock aggregated data (later replaced with real queries):
+
+* `GET /analytics/resource-usage`
+* `GET /analytics/booking-stats`
+* `GET /analytics/maintenance-summary`
+* `GET /analytics/active-usage`
+
+Return meaningful sample values based on database.
+
+---
+
+### **1.2 Maintenance Reports APIs**
+
+Implement:
+
+* `POST /reports`
+* `GET /reports`
+* `PATCH /reports/:id/status`
+
+Use existing Report schema.
+
+---
+
+### **1.3 Active Usage API**
+
+Add:
+
+* `GET /usage/active`
+  Should return all currently active usage sessions with:
+
+```
+id, resourceId, roomId, userId, method, startAt
+```
+
+---
+
+### **1.4 QR-Based Usage APIs**
+
+Implement mobile-friendly QR endpoints:
+
+* `GET /qr/:qrId`
+* `POST /qr/:qrId/start`
+* `POST /qr/:qrId/stop`
+
+Lookup the resource by qrId.
+
+---
+
+### **1.5 RBAC Enforcement**
+
+Apply `requireRole()` to all endpoints:
+
+* Admin: rooms, resources, bookings, reports overview
+* Teacher: usage start/stop, bookings
+* Maintenance: resolving reports
+
+---
+
+### **1.6 Socket.IO Event Emission**
+
+Emit the following events at the correct actions:
+
+* `booking:created`
+* `usage:started`
+* `usage:stopped`
+* `report:created`
+
+Socket.io is already initialized; just emit.
+
+---
+
+## **2. Update Seeder Script**
+
+Seeder must include:
+
+* Admin, Teacher, Maintenance accounts
+* Sample rooms (3)
+* Sample resources (5–10)
+* Sample bookings
+* Optional sample usage logs
+
+---
+
+# **3. FRONTEND TASKS**
+
+## **3.1 Implement Role-Aware Dashboards**
+
+Create dashboard pages:
+
+### **Admin Dashboard**
+
+* Rooms list
+* Resources list
+* Bookings
+* Reports list
+* Usage logs
+
+### **Teacher Dashboard**
+
+* Resource list
+* Booking modal
+* Start/Stop usage buttons
+* CV upload/start flow
+
+### **Maintenance Dashboard**
+
+* Reports feed
+* Resolve-button
+* Resource health list
+
+Use minimal design, no styling perfection required.
+
+---
+
+## **3.2 QR Usage Page**
+
+Create route:
+
+```
+/qr/:id
+```
+
+Display:
+
+* Resource name
+* Start Usage button
+* Stop Usage button
+* Report Issue
+* Book Resource
+
+Mobile-first layout.
+
+---
+
+## **3.3 Booking Modal Completion**
+
+Booking modal must:
+
+* Allow choosing date & time
+* Call conflict-check API
+* Display conflict messages
+* Display alternative suggested times
+
+---
+
+## **3.4 CV Detection Integration**
+
+UI for detection:
+
+* Upload or camera capture
+* Send to `/detect/:resourceId`
+* Show mock result (detected + confidence)
+* Confirm button triggers `/usage/start` with method = "cv"
+
+---
+
+## **3.5 Socket.IO Frontend**
+
+Subscribe to:
+
+* booking:created
+* usage:started
+* usage:stopped
+* report:created
+
+Update UI accordingly.
+
+---
+
+# **4. DOCUMENTATION**
+
+Update README with:
+
+* Env variables
+* Backend + Frontend setup
+* Seeder instructions
+* API docs
+* Note that CV detection is mocked
+
+---
+
+# **OUTPUT EXPECTATION**
+
+Apply updates step-by-step.
+Refactor safely.
+Fix any compile or runtime issues.
+Do not remove existing working features.
+Ensure dashboards and QR flows are functional.
+
+---
+
+If you need more details before implementing a step, ask me.
+
+---
+
+If you'd like, I can also make a **frontend version** or a **backend-only version** of this prompt.

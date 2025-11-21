@@ -19,7 +19,7 @@ async function seed() {
     console.log("Creating users...");
     const hashedPassword = await bcrypt.hash("password123", 10);
 
-    const [admin, teacher, student] = await db
+    const [admin, teacher, student, maintenance] = await db
       .insert(users)
       .values([
         {
@@ -42,6 +42,13 @@ async function seed() {
           password: hashedPassword,
           fullName: "John Doe",
           role: "student",
+        },
+        {
+          username: "maintenance",
+          email: "maintenance@classroom.edu",
+          password: hashedPassword,
+          fullName: "Maintenance Staff",
+          role: "admin",
         },
       ])
       .returning();
