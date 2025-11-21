@@ -16,6 +16,11 @@ export default {
         foreground: "hsl(var(--foreground) / <alpha-value>)",
         border: "hsl(var(--border) / <alpha-value>)",
         input: "hsl(var(--input) / <alpha-value>)",
+        // Status colors for resource availability
+        available: "hsl(142 76% 36% / <alpha-value>)", // Green
+        "in-use": "hsl(38 92% 50% / <alpha-value>)", // Amber
+        booked: "hsl(0 72% 51% / <alpha-value>)", // Red
+        maintenance: "hsl(217 91% 60% / <alpha-value>)", // Blue
         card: {
           DEFAULT: "hsl(var(--card) / <alpha-value>)",
           foreground: "hsl(var(--card-foreground) / <alpha-value>)",
