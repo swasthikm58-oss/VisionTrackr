@@ -179,22 +179,21 @@ export class DatabaseStorage implements IStorage {
     endTime: Date,
     excludeBookingId?: string
   ): Promise<boolean> {
-    let query = db
-      .select()
-      .from(bookings)
-      .where(
-        and(
-          eq(bookings.resourceId, resourceId),
-          sql`${bookings.status} != 'cancelled'`,
-          sql`(${bookings.startTime} < ${endTime} AND ${bookings.endTime} > ${startTime})`
-        )
-      );
-
+    const conditions = [
+      eq(bookings.resourceId, resourceId),
+      sql`${bookings.status} != 'cancelled'`,
+      sql`(${bookings.startTime} < ${endTime} AND ${bookings.endTime} > ${startTime})`
+    ];
+    
     if (excludeBookingId) {
-      query = query.where(sql`${bookings.id} != ${excludeBookingId}`) as any;
+      conditions.push(sql`${bookings.id} != ${excludeBookingId}`);
     }
 
-    const conflicts = await query;
+    const conflicts = await db
+      .select()
+      .from(bookings)
+      .where(and(...conditions));
+
     return conflicts.length > 0;
   }
 
