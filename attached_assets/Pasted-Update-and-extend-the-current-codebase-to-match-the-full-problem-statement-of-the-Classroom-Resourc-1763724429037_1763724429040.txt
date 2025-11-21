@@ -1,0 +1,62 @@
+Update and extend the current codebase to match the full problem statement of the “Classroom Resource Usage Tracker — Vision Edition”.
+
+CONTEXT ABOUT CURRENT STATE:
+- The MERN app already has working login and JWT auth (bug fixed).
+- Test accounts exist (admin, teacher, student).
+- DB models and basic CRUD routes exist.
+- CV detection endpoints are still placeholders.
+- Role-based access is defined in schema but NOT enforced yet.
+- The frontend login now works after fixing the API JSON parsing bug.
+
+NEXT FEATURES TO IMPLEMENT (PRIORITY):
+
+1. ROLE-BASED ACCESS CONTROL (Backend + Frontend)
+   - Add middleware that enforces roles: admin, teacher, maintenance.
+   - Protect routes such as resource CRUD (admin only), maintenance reports (maintenance only).
+
+2. ROLE-AWARE DASHBOARDS
+   - Admin: overview of all rooms/resources, bookings, activity logs.
+   - Teacher: available resources, booking UI, usage start/stop buttons.
+   - Maintenance: list of reports, mark items as resolved.
+
+3. BOOKING CONFLICT DETECTION (Backend)
+   - Implement strict time-range conflict checks.
+   - Return alternative available time slots when a conflict exists.
+
+4. USAGE START/STOP LOGIC
+   - For now, CV detection endpoints should return mocked values:
+       { detected: true, confidence: 0.92, bbox: null }
+   - Wire the frontend camera/upload UI to these mocked endpoints.
+
+5. REPORTING FEATURE
+   - Add CRUD endpoints for creating/viewing maintenance reports.
+   - Create a Maintenance Dashboard page.
+
+6. REAL-TIME UPDATES VIA SOCKET.IO
+   - Emit events:
+       booking:created
+       usage:started
+       usage:stopped
+       report:created
+   - Update frontend to subscribe to these events.
+
+7. FRONTEND UI IMPROVEMENTS
+   - Clean ResourceCard component:
+       shows resource status, Start/Stop, Book.
+   - Add BookingModal with conflict feedback.
+   - Add analytics placeholders for future charts.
+
+8. README UPDATE
+   - Include full run instructions:
+       npm install
+       npm run dev (frontend)
+       npm run server (backend)
+   - Include required environment variables.
+
+GOALS:
+- Maintain clean, modular code.
+- Follow production-ready structure.
+- DO NOT implement real CV yet — mock the responses.
+- Improve UX with Tailwind and simple state handling.
+
+Make the required updates across backend and frontend files, following these requirements.

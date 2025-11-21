@@ -47,3 +47,12 @@ export function authenticateToken(req: AuthRequest, res: Response, next: NextFun
   req.user = decoded as User;
   next();
 }
+
+export function requireRole(...roles: string[]) {
+  return (req: AuthRequest, res: Response, next: NextFunction) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({ message: "Insufficient permissions for this action" });
+    }
+    next();
+  };
+}

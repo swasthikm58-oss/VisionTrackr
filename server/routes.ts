@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { generateToken, authenticateToken, type AuthRequest } from "./middleware/auth";
+import { generateToken, authenticateToken, requireRole, type AuthRequest } from "./middleware/auth";
 import bcrypt from "bcryptjs";
 import { loginSchema, registerSchema } from "@shared/schema";
 
